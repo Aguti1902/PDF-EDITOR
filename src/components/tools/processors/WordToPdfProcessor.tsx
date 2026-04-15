@@ -24,7 +24,6 @@ export function WordToPdfProcessor() {
     onDrop,
     accept: {
       "application/vnd.openxmlformats-officedocument.wordprocessingml.document": [".docx"],
-      "application/msword": [".doc"],
     },
     multiple: false,
   });

@@ -23,5 +23,5 @@ export async function imagesToPdf(files: File[]): Promise<Blob> {
   }
 
   const out = await doc.save();
-  return new Blob([out.buffer as ArrayBuffer], { type: "application/pdf" });
+  return new Blob([out], { type: "application/pdf" });
 }

@@ -3,7 +3,7 @@ import { SITE } from "@/config/seo";
 import { PRICING } from "@/config/pricing";
 
 export const metadata: Metadata = {
-  title: "Refund Policy – PDFCraft",
+  title: "Refund Policy – PDF Editor",
 };
 
 export default function RefundPage() {

@@ -26,9 +26,18 @@ export async function PATCH(req: NextRequest) {
   try {
     const { name, email } = await req.json();
     const { prisma } = await import("@/lib/prisma");
+
+    // If changing email, verify it isn't already taken by another account
+    if (email) {
+      const existing = await prisma.user.findUnique({ where: { email: email.trim().toLowerCase() } });
+      if (existing && existing.id !== session.userId) {
+        return NextResponse.json({ error: "Email already in use." }, { status: 409 });
+      }
+    }
+
     const user = await prisma.user.update({
       where:  { id: session.userId },
-      data:   { name: name ?? undefined, email: email ?? undefined },
+      data:   { name: name ?? undefined, email: email ? email.trim().toLowerCase() : undefined },
       select: { id: true, email: true, name: true },
     });
     // Refresh session cookie with updated data

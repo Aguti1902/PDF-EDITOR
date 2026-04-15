@@ -46,6 +46,7 @@ export function AuthModal({ open, onClose, onSuccess, googleRedirectTo, onBefore
 
       if (!res.ok) { setError(data.error ?? "Something went wrong."); setLoading(false); return; }
 
+      setLoading(false);
       onSuccess(data.user.email, data.user.name ?? email.split("@")[0]);
     } catch {
       setError("Connection error. Please try again.");

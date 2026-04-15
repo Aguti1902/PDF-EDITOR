@@ -1,14 +1,14 @@
 export const SITE = {
-  name: "PDFCraft",
+  name: "PDF Editor",
   tagline: "Edit, Sign & Convert PDFs Online",
   description:
-    "PDFCraft is the all-in-one PDF platform. Edit, sign, convert, compress and organize PDF files online — no software needed. Fast, secure, and built for everyone.",
+    "PDF Editor is the all-in-one PDF platform. Edit, sign, convert, compress and organize PDF files online — no software needed. Fast, secure, and built for everyone.",
   url: process.env.NEXT_PUBLIC_APP_URL ?? "https://pdfcraft.online",
   ogImage: "/og-image.png",
   twitter: "@pdfcraftonline",
   supportEmail: "support@pdfcraft.online",
   legalEmail: "legal@pdfcraft.online",
-  companyName: "PDFCraft Ltd.",
+  companyName: "PDF Editor Ltd.",
   companyAddress: "123 Market Street, San Francisco, CA 94105",
 };
 

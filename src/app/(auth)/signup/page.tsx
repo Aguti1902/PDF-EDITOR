@@ -215,7 +215,7 @@ function SignUpPageInner() {
         userEmail={payEmail}
         userName={payName}
         hadSubscription={false}
-        toolName="PDFCraft Premium"
+        toolName="PDF Editor Premium"
       />
     )}
     </>

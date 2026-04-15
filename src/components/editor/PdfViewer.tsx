@@ -1,9 +1,17 @@
 "use client";
 
 import { useEffect, useRef, useState, useCallback } from "react";
-import * as pdfjsLib from "pdfjs-dist";
+import type * as PdfjsLibType from "pdfjs-dist";
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs";
+// Lazy-loaded at runtime to avoid Webpack/ESM conflicts with pdfjs-dist v5
+let _pdfjs: typeof PdfjsLibType | null = null;
+async function getPdfjs() {
+  if (!_pdfjs) {
+    _pdfjs = await import("pdfjs-dist");
+    _pdfjs.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs";
+  }
+  return _pdfjs;
+}
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -155,18 +163,20 @@ export default function PdfViewer({
   const annCanvasRef = useRef<HTMLCanvasElement>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError]     = useState<string | null>(null);
-  const pdfRef = useRef<pdfjsLib.PDFDocumentProxy | null>(null);
-  const renderTaskRef = useRef<pdfjsLib.RenderTask | null>(null);
+  const pdfRef = useRef<PdfjsLibType.PDFDocumentProxy | null>(null);
+  const renderTaskRef = useRef<PdfjsLibType.RenderTask | null>(null);
   const dpr = typeof window !== "undefined" ? window.devicePixelRatio || 1 : 1;
 
   // Load PDF
   useEffect(() => {
     let cancelled = false;
     setLoading(true); setError(null);
-    pdfjsLib.getDocument(url).promise
-      .then(pdf => { if (!cancelled) { pdfRef.current = pdf; onPdfLoaded?.(pdf.numPages); } })
-      .catch(() => { if (!cancelled) setError("Could not load PDF."); })
-      .finally(() => { if (!cancelled) setLoading(false); });
+    getPdfjs().then(pdfjs =>
+      pdfjs.getDocument(url).promise
+        .then(pdf => { if (!cancelled) { pdfRef.current = pdf; onPdfLoaded?.(pdf.numPages); } })
+        .catch(() => { if (!cancelled) setError("Could not load PDF."); })
+        .finally(() => { if (!cancelled) setLoading(false); })
+    );
     return () => { cancelled = true; };
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [url]);

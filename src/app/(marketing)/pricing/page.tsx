@@ -122,7 +122,7 @@ export default function PricingPage() {
       <section className="py-14 text-center">
         <div className="container mx-auto max-w-2xl px-4">
           <h1 className="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
-            {p?.title ?? "Start your PDFCraft subscription"}
+            {p?.title ?? "Start your PDF Editor subscription"}
           </h1>
         </div>
       </section>
@@ -295,7 +295,7 @@ export default function PricingPage() {
         onClose={() => setShowPaywall(false)}
         userEmail={userEmail}
         userName={userName}
-        toolName="PDFCraft Premium"
+        toolName="PDF Editor Premium"
       />
     </div>
   );

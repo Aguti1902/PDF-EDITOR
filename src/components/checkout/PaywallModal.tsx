@@ -25,7 +25,6 @@ import { CURRENCIES, DEFAULT_CURRENCY, PRICING, type CurrencyCode } from "@/conf
 import { CurrencySelector } from "./CurrencySelector";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { toast } from "sonner";
-import Image from "next/image";
 
 const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY ?? "");
 
@@ -77,14 +76,13 @@ function CheckoutForm({ clientSecret, customerId, currency, userEmail, onSuccess
         body:    JSON.stringify({ customerId, paymentMethodId: pmId, setupIntentId: siId, currency }),
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error);
+      if (!res.ok) throw new Error(data.error ?? "activate_failed");
       fireConversion(0, currency);
       onSuccess();
     } catch (err) {
       console.error(err);
-      toast.info("Tarjeta guardada. Activando acceso…");
-      fireConversion(0, currency);
-      onSuccess();
+      setError("No se pudo activar la suscripción. Por favor, inténtalo de nuevo.");
+      setLoading(false);
     }
   }, [customerId, currency, onSuccess]);
 
@@ -94,7 +92,7 @@ function CheckoutForm({ clientSecret, customerId, currency, userEmail, onSuccess
     const pr = stripe.paymentRequest({
       country:           "ES",
       currency:          currency.toLowerCase(),
-      total:             { label: `PDFCraft Premium — después del trial`, amount: Math.round(curr.monthlyAmount * 100) },
+      total:             { label: `PDF Editor Premium — después del trial`, amount: Math.round(curr.monthlyAmount * 100) },
       displayItems: [
         { label: `Trial gratuito (${PRICING.trial.days} días)`, amount: 0 },
         { label: `Suscripción mensual (tras el trial)`,         amount: Math.round(curr.monthlyAmount * 100) },
@@ -405,7 +403,7 @@ export function PaywallModal({ open, onClose, toolName, userEmail, userName, onP
         className="max-w-2xl gap-0 overflow-hidden rounded-2xl border border-border p-0 shadow-2xl"
       >
         <VisuallyHidden>
-          <DialogTitle>Activar suscripción PDFCraft</DialogTitle>
+          <DialogTitle>Activar suscripción PDF Editor</DialogTitle>
         </VisuallyHidden>
 
         <div className="flex min-h-[520px]">
@@ -426,7 +424,7 @@ export function PaywallModal({ open, onClose, toolName, userEmail, userName, onP
             </div>
 
             <div className="text-center">
-              <p className="text-xs font-bold uppercase tracking-widest text-primary">PDFCraft</p>
+              <p className="text-xs font-bold uppercase tracking-widest text-primary">PDF Editor</p>
               <p className="mt-1 text-[11px] leading-relaxed text-muted-foreground">
                 {toolName ? `Acceso completo a ${toolName}` : "Acceso completo a todas las herramientas PDF"}
               </p>

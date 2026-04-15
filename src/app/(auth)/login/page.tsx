@@ -208,7 +208,7 @@ function LoginPageInner() {
         userEmail={payEmail}
         userName={payName}
         hadSubscription={hadSub}
-        toolName="PDFCraft Premium"
+        toolName="PDF Editor Premium"
       />
     )}
     </>

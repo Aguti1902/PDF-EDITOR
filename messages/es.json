@@ -61,16 +61,16 @@
   },
   "cta": {
     "title": "Edita y descarga tu PDF ahora",
-    "subtitle": "Inicia tu prueba de 2 días por solo 0,50 €. Acceso completo a todas las herramientas. Cancela antes de que termine la prueba y no pagas nada más.",
-    "startBtn": "Empezar por 0,50 €",
+    "subtitle": "Inicia tu prueba gratuita de 2 días. Acceso completo a todas las herramientas. Cancela antes de que termine la prueba y no pagas nada más.",
+    "startBtn": "Empezar gratis",
     "seePricing": "Ver precios",
-    "disclaimer": "Prueba de 2 días 0,50 € · luego 49,90 €/mes · Cancela cuando quieras"
+    "disclaimer": "Prueba de 2 días GRATIS · luego 49,90 €/mes · Cancela cuando quieras"
   },
   "faqs": {
     "title": "Preguntas frecuentes",
-    "subtitle": "Todo lo que necesitas saber sobre PDFCraft.",
-    "q1": "¿Es gratuito PDFCraft?",
-    "a1": "PDFCraft es un servicio de suscripción. Puedes abrir el editor y previsualizar tu documento gratis, pero para descargar necesitas una suscripción activa. Empieza por solo 0,50 € con una prueba de 2 días de acceso completo, luego 49,90 €/mes.",
+    "subtitle": "Todo lo que necesitas saber sobre PDF Editor.",
+    "q1": "¿Es gratuito PDF Editor?",
+    "a1": "PDF Editor es un servicio de suscripción. Puedes abrir el editor y previsualizar tu documento gratis, pero para descargar necesitas una suscripción activa. Empieza por solo 0,50 € con una prueba de 2 días de acceso completo, luego 49,90 €/mes.",
     "q2": "¿Cómo funciona la prueba?",
     "a2": "Paga 0,50 € hoy y obtén acceso completo a todas las herramientas durante 2 días. Tras la prueba, tu suscripción se renueva automáticamente a 49,90 €/mes hasta que canceles. Cancela antes de que termine la prueba y no pagas nada más.",
     "q3": "¿Cómo cancelo?",
@@ -78,12 +78,12 @@
     "q4": "¿Están seguros mis documentos?",
     "a4": "Sí. Todas las subidas están cifradas con SSL. Nunca leemos ni compartimos tus archivos. Todos los archivos subidos se eliminan permanente y automáticamente de nuestros servidores después de 2 horas.",
     "q5": "¿Necesito instalar algún software?",
-    "a5": "No. PDFCraft funciona 100% en tu navegador, en cualquier dispositivo y sistema operativo. Sin descargas, sin complementos.",
+    "a5": "No. PDF Editor funciona 100% en tu navegador, en cualquier dispositivo y sistema operativo. Sin descargas, sin complementos.",
     "q6": "¿Qué tipos de archivos son compatibles?",
     "a6": "PDF, Word (.doc, .docx), Excel (.xls, .xlsx), PowerPoint (.ppt, .pptx), JPG, PNG, GIF y WEBP según la herramienta."
   },
   "pricingPage": {
-    "title": "Inicia tu suscripción PDFCraft",
+    "title": "Inicia tu suscripción PDF Editor",
     "currency": "EUR",
     "today": "Hoy",
     "then": "Luego",
@@ -205,7 +205,7 @@
   },
   "toolsGrid": {
     "title": "Todo lo que necesitas para PDFs",
-    "subtitle": "21 herramientas PDF profesionales en un solo lugar. Sin software necesario.",
+    "subtitle": "30 herramientas PDF profesionales en un solo lugar. Sin software necesario.",
     "allTools": "Todas",
     "editSign": "Editar y firmar",
     "organize": "Organizar",
@@ -213,7 +213,7 @@
     "toPdf": "... a PDF"
   },
   "why": {
-    "title": "Por qué los equipos eligen PDFCraft",
+    "title": "Por qué los equipos eligen PDF Editor",
     "subtitle": "Diseñado para profesionales que necesitan procesamiento PDF fiable, rápido y privado.",
     "f1t": "Seguridad bancaria",
     "f1d": "Todas las transferencias están cifradas con SSL de 256 bits. Tus documentos nunca se almacenan más de 2 horas.",
@@ -230,18 +230,18 @@
   },
   "testimonials": {
     "title": "Amado por profesionales",
-    "subtitle": "Únete a cientos de miles de usuarios que confían en PDFCraft cada día.",
-    "t1": "Uso PDFCraft todos los días para contratos de clientes. Las herramientas de firma y relleno son increíblemente intuitivas, más rápidas que cualquier app.",
+    "subtitle": "Únete a cientos de miles de usuarios que confían en PDF Editor cada día.",
+    "t1": "Uso PDF Editor todos los días para contratos de clientes. Las herramientas de firma y relleno son increíblemente intuitivas, más rápidas que cualquier app.",
     "t1role": "Diseñadora freelance",
-    "t2": "Pasamos todo nuestro equipo a PDFCraft. Solo la conversión por lotes nos ahorra horas cada semana. El precio es muy justo.",
+    "t2": "Pasamos todo nuestro equipo a PDF Editor. Solo la conversión por lotes nos ahorra horas cada semana. El precio es muy justo.",
     "t2role": "Director de operaciones",
     "t3": "La conversión de PDF a Word es la más precisa que he encontrado. Maneja formatos legales complejos sin problemas.",
     "t3role": "Asistente legal",
-    "t4": "Necesito firmar y fusionar contratos constantemente. PDFCraft lo hace sin esfuerzo desde mi teléfono.",
+    "t4": "Necesito firmar y fusionar contratos constantemente. PDF Editor lo hace sin esfuerzo desde mi teléfono.",
     "t4role": "Agente inmobiliario",
     "t5": "La conversión de PDF a Word es la más precisa que he encontrado en línea.",
     "t5role": "Asistente legal",
-    "t6": "Necesitaba comprimir facturas grandes. PDFCraft redujo un archivo de 15 MB a 1,2 MB sin pérdida visible de calidad.",
+    "t6": "Necesitaba comprimir facturas grandes. PDF Editor redujo un archivo de 15 MB a 1,2 MB sin pérdida visible de calidad.",
     "t6role": "Empresario"
   },
   "trust": {
@@ -277,7 +277,7 @@
     "signInLink": "Iniciar sesión",
     "ssl": "Protegido con cifrado SSL de 256 bits",
     "sideTitle": "Empieza a trabajar con PDFs hoy",
-    "sideSubtitle": "Únete a más de 500.000 profesionales que usan PDFCraft para editar, firmar y convertir PDFs."
+    "sideSubtitle": "Únete a más de 500.000 profesionales que usan PDF Editor para editar, firmar y convertir PDFs."
   },
   "login": {
     "title": "Bienvenido de vuelta",
@@ -292,7 +292,7 @@
     "ssl": "Protegido con cifrado SSL de 256 bits",
     "sideTitle": "Todas tus herramientas PDF en un lugar",
     "sideSubtitle": "Edita, firma, convierte, fusiona y comprime PDFs online. Sin software.",
-    "feat1": "21+ herramientas PDF profesionales",
+    "feat1": "30+ herramientas PDF profesionales",
     "feat2": "Descargas ilimitadas con Premium",
     "feat3": "Seguro y privado — archivos eliminados",
     "feat4": "Funciona en cualquier dispositivo"

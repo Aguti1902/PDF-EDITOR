@@ -61,16 +61,16 @@
   },
   "cta": {
     "title": "Bearbeiten und laden Sie Ihr PDF jetzt herunter",
-    "subtitle": "Starten Sie Ihren 2-Tage-Test für nur 0,50 €. Vollzugang zu allen Werkzeugen. Kündigen Sie vor Ende des Tests und zahlen Sie nichts mehr.",
-    "startBtn": "Starten für 0,50 €",
+    "subtitle": "Starten Sie Ihren kostenlosen 2-Tage-Test. Vollzugang zu allen Werkzeugen. Kündigen Sie vor Ende des Tests und zahlen Sie nichts mehr.",
+    "startBtn": "Kostenlos starten",
     "seePricing": "Preise ansehen",
-    "disclaimer": "2-Tage-Test 0,50 € · dann 49,90 €/Monat · Jederzeit kündigen"
+    "disclaimer": "2-Tage-Test GRATIS · dann 49,90 €/Monat · Jederzeit kündigen"
   },
   "faqs": {
     "title": "Häufig gestellte Fragen",
-    "subtitle": "Alles, was Sie über PDFCraft wissen müssen.",
-    "q1": "Ist PDFCraft kostenlos?",
-    "a1": "PDFCraft ist ein Abonnementdienst. Sie können den Editor öffnen und Ihr Dokument kostenlos in der Vorschau anzeigen, aber zum Herunterladen ist ein aktives Abonnement erforderlich. Starten Sie für nur 0,50 € mit einem 2-Tage-Test mit vollem Zugang, dann 49,90 €/Monat.",
+    "subtitle": "Alles, was Sie über PDF Editor wissen müssen.",
+    "q1": "Ist PDF Editor kostenlos?",
+    "a1": "PDF Editor ist ein Abonnementdienst. Sie können den Editor öffnen und Ihr Dokument kostenlos in der Vorschau anzeigen, aber zum Herunterladen ist ein aktives Abonnement erforderlich. Starten Sie für nur 0,50 € mit einem 2-Tage-Test mit vollem Zugang, dann 49,90 €/Monat.",
     "q2": "Wie funktioniert der Test?",
     "a2": "Zahlen Sie heute 0,50 € und erhalten Sie 2 Tage lang vollen Zugang. Nach dem Test verlängert sich Ihr Abonnement automatisch auf 49,90 €/Monat bis zur Kündigung.",
     "q3": "Wie kündige ich?",
@@ -78,12 +78,12 @@
     "q4": "Sind meine Dokumente sicher?",
     "a4": "Ja. Alle Uploads werden mit SSL verschlüsselt. Wir lesen oder teilen Ihre Dateien niemals. Alle hochgeladenen Dateien werden nach 2 Stunden automatisch gelöscht.",
     "q5": "Muss ich Software installieren?",
-    "a5": "Nein. PDFCraft funktioniert zu 100 % in Ihrem Browser, auf jedem Gerät und Betriebssystem.",
+    "a5": "Nein. PDF Editor funktioniert zu 100 % in Ihrem Browser, auf jedem Gerät und Betriebssystem.",
     "q6": "Welche Dateiformate werden unterstützt?",
     "a6": "PDF, Word (.doc, .docx), Excel (.xls, .xlsx), PowerPoint (.ppt, .pptx), JPG, PNG, GIF und WEBP je nach Tool."
   },
   "pricingPage": {
-    "title": "Starten Sie Ihr PDFCraft-Abonnement",
+    "title": "Starten Sie Ihr PDF Editor-Abonnement",
     "currency": "EUR",
     "today": "Heute",
     "then": "Dann",
@@ -213,7 +213,7 @@
     "toPdf": "... zu PDF"
   },
   "why": {
-    "title": "Warum Teams PDFCraft wählen",
+    "title": "Warum Teams PDF Editor wählen",
     "subtitle": "Entwickelt für Profis, die zuverlässige, schnelle und private PDF-Verarbeitung benötigen.",
     "f1t": "Banksicherheit",
     "f1d": "Alle Dateiübertragungen sind mit 256-Bit-SSL verschlüsselt. Nie länger als 2 Stunden gespeichert.",
@@ -230,10 +230,10 @@
   },
   "testimonials": {
     "title": "Von Profis geliebt",
-    "subtitle": "Schließen Sie sich Hunderttausenden von Nutzern an, die PDFCraft täglich vertrauen.",
-    "t1": "Ich verwende PDFCraft täglich für Kundenverträge. Unglaublich intuitiv — schneller als jede Desktop-App.",
+    "subtitle": "Schließen Sie sich Hunderttausenden von Nutzern an, die PDF Editor täglich vertrauen.",
+    "t1": "Ich verwende PDF Editor täglich für Kundenverträge. Unglaublich intuitiv — schneller als jede Desktop-App.",
     "t1role": "Freelance-Designer",
-    "t2": "Wir haben unser gesamtes Team auf PDFCraft umgestellt. Allein die Stapelkonvertierung spart Stunden.",
+    "t2": "Wir haben unser gesamtes Team auf PDF Editor umgestellt. Allein die Stapelkonvertierung spart Stunden.",
     "t2role": "Betriebsleiter",
     "t3": "Die PDF-zu-Word-Konvertierung ist die genaueste, die ich gefunden habe.",
     "t3role": "Rechtsassistentin",
@@ -241,7 +241,7 @@
     "t4role": "Immobilienmakler",
     "t5": "Die genaueste PDF-zu-Word-Konvertierung, die ich online fand.",
     "t5role": "Rechtsassistentin",
-    "t6": "PDFCraft reduzierte eine 15-MB-Datei auf 1,2 MB ohne sichtbaren Qualitätsverlust.",
+    "t6": "PDF Editor reduzierte eine 15-MB-Datei auf 1,2 MB ohne sichtbaren Qualitätsverlust.",
     "t6role": "Kleinunternehmer"
   },
   "trust": {
@@ -277,7 +277,7 @@
     "signInLink": "Anmelden",
     "ssl": "Gesichert mit 256-Bit-SSL-Verschlüsselung",
     "sideTitle": "Beginnen Sie noch heute mit PDFs zu arbeiten",
-    "sideSubtitle": "Schließen Sie sich 500.000+ Profis an, die PDFCraft täglich nutzen."
+    "sideSubtitle": "Schließen Sie sich 500.000+ Profis an, die PDF Editor täglich nutzen."
   },
   "login": {
     "title": "Willkommen zurück",

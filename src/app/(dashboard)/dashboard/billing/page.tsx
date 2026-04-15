@@ -191,7 +191,7 @@ export default function BillingPage() {
               <div className="rounded-xl border border-neutral-200 bg-white p-6">
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <h2 className="text-lg font-bold text-neutral-900">PDFCraft Premium</h2>
+                    <h2 className="text-lg font-bold text-neutral-900">PDF Editor Premium</h2>
                     <p className="text-sm text-neutral-500 mt-0.5">
                       {status === "trialing" && trialEnd
                         ? `Trial activo · termina el ${trialEnd}. Luego ${PRICING.monthly.label}/mes.`

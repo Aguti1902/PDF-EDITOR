@@ -4,8 +4,8 @@ import { Button } from "@/components/ui/button";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "FAQ – PDFCraft Help Center",
-  description: "Frequently asked questions about PDFCraft PDF tools, pricing, billing, and file security.",
+  title: "FAQ – PDF Editor Help Center",
+  description: "Frequently asked questions about PDF Editor PDF tools, pricing, billing, and file security.",
   alternates: { canonical: "/faq" },
 };
 
@@ -13,10 +13,10 @@ const sections = [
   {
     title: "Getting Started",
     items: [
-      { question: "Do I need to create an account to use PDFCraft?", answer: "No. You can upload and process files without an account. An account is required to access your file history and manage your subscription." },
-      { question: "What file types does PDFCraft support?", answer: "PDF, Word (.doc, .docx), Excel (.xls, .xlsx), PowerPoint (.ppt, .pptx), JPG, PNG, GIF, and WEBP files depending on the tool." },
+      { question: "Do I need to create an account to use PDF Editor?", answer: "No. You can upload and process files without an account. An account is required to access your file history and manage your subscription." },
+      { question: "What file types does PDF Editor support?", answer: "PDF, Word (.doc, .docx), Excel (.xls, .xlsx), PowerPoint (.ppt, .pptx), JPG, PNG, GIF, and WEBP files depending on the tool." },
       { question: "Is there a file size limit?", answer: "Free users: up to 5MB per file. Premium users: up to 100MB per file." },
-      { question: "Does PDFCraft work on mobile?", answer: "Yes. PDFCraft is fully responsive and works on iPhone, Android, tablet, and any modern browser." },
+      { question: "Does PDF Editor work on mobile?", answer: "Yes. PDF Editor is fully responsive and works on iPhone, Android, tablet, and any modern browser." },
     ],
   },
   {
@@ -32,15 +32,15 @@ const sections = [
     title: "Privacy & Security",
     items: [
       { question: "Are my files secure?", answer: "Yes. All uploads are encrypted with SSL. Files are processed on secure servers and permanently deleted after 2 hours." },
-      { question: "Can PDFCraft employees read my files?", answer: "No. Your files are processed automatically and no PDFCraft staff can access the content of your uploaded files." },
-      { question: "Does PDFCraft store my files permanently?", answer: "No. All files are automatically and permanently deleted after 2 hours, regardless of subscription status." },
+      { question: "Can PDF Editor employees read my files?", answer: "No. Your files are processed automatically and no PDF Editor staff can access the content of your uploaded files." },
+      { question: "Does PDF Editor store my files permanently?", answer: "No. All files are automatically and permanently deleted after 2 hours, regardless of subscription status." },
     ],
   },
   {
     title: "Technical Questions",
     items: [
       { question: "Why is my PDF not processing correctly?", answer: "Some PDFs are password-protected, damaged, or use non-standard encoding. Try removing password protection first, or contact support." },
-      { question: "What browser should I use?", answer: "PDFCraft works best on Chrome, Firefox, Safari, and Edge (latest versions). We recommend keeping your browser updated." },
+      { question: "What browser should I use?", answer: "PDF Editor works best on Chrome, Firefox, Safari, and Edge (latest versions). We recommend keeping your browser updated." },
       { question: "Is there an API?", answer: "An API for developers is in development and will be available to Premium users. Stay tuned for updates." },
     ],
   },
@@ -53,7 +53,7 @@ export default function FaqPage() {
         <div className="mb-12 text-center">
           <h1 className="mb-3 text-4xl font-extrabold">Help Center</h1>
           <p className="text-muted-foreground">
-            Find answers to the most common questions about PDFCraft.
+            Find answers to the most common questions about PDF Editor.
           </p>
         </div>
 

@@ -29,11 +29,13 @@ const cache: Partial<Record<Locale, Messages>> = {};
 export async function getMessages(locale: Locale): Promise<Messages> {
   if (cache[locale]) return cache[locale]!;
   try {
-    const messages = (await import(`../../messages/${locale}.json`)) as Messages;
+    const mod = await import(`../../messages/${locale}.json`);
+    const messages = ((mod as { default?: Messages }).default ?? mod) as Messages;
     cache[locale] = messages;
     return messages;
   } catch {
-    const fallback = (await import("../../messages/en.json")) as Messages;
+    const mod = await import("../../messages/en.json");
+    const fallback = ((mod as { default?: Messages }).default ?? mod) as Messages;
     cache[locale] = fallback;
     return fallback;
   }

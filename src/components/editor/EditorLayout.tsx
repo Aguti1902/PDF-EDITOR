@@ -12,7 +12,7 @@ import {
   Download, ZoomIn, ZoomOut, ChevronLeft, ChevronRight,
   Undo2, Redo2, Save, FileText, Type, PenLine, Pencil,
   Highlighter, Image as ImageIcon, Trash2, ArrowLeft,
-  RotateCw, Eraser, MousePointer2, Shapes, Upload, Share2, Loader2,
+  RotateCw, Eraser, MousePointer2, Shapes, Upload, Loader2,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { usePdfEditor } from "@/hooks/usePdfEditor";
@@ -158,14 +158,6 @@ export function EditorLayout() {
         }
       }
     } catch { /* offline */ }
-  }, []);
-
-  // Compute Google OAuth redirect URL for the editor (includes postAuth param)
-  const buildGoogleRedirect = useCallback((action: "download" | "save") => {
-    if (typeof window === "undefined") return "/dashboard";
-    const base = window.location.pathname + window.location.search;
-    const sep  = base.includes("?") ? "&" : "?";
-    return `${base}${sep}postAuth=${action}`;
   }, []);
 
   // Save current PDF to sessionStorage so it can be restored after Google OAuth
@@ -527,14 +519,30 @@ export function EditorLayout() {
     setUserEmail(email);
     setUserName(name);
     setShowAuth(false);
-    // Re-check subscription
-    await checkSubscription();
+    // Re-check subscription and capture the result directly
+    let alreadyPremium = false;
+    try {
+      const res = await fetch("/api/subscription");
+      if (res.ok) {
+        const data = await res.json();
+        alreadyPremium = data.isPremium === true;
+        setIsPremiumReal(alreadyPremium);
+        if (data.hadSubscription) setHadSubscription(true);
+      }
+    } catch { /* offline */ }
     const { toast } = await import("sonner");
     toast.success(`Welcome, ${name}!`);
-    // Continue pending action
-    if (pendingAction === "download") { setPendingAction(null); setShowPaywall(true); }
-    else if (pendingAction === "save") { setPendingAction(null); setTimeout(() => saveDocument(), 300); }
-    else setPendingAction(null);
+    // Continue pending action — only open paywall if not already premium
+    if (pendingAction === "download") {
+      setPendingAction(null);
+      if (alreadyPremium) doExportDownload();
+      else setShowPaywall(true);
+    } else if (pendingAction === "save") {
+      setPendingAction(null);
+      setTimeout(() => saveDocument(), 300);
+    } else {
+      setPendingAction(null);
+    }
   };
 
   const cursor = editorState.activeTool === "pointer" && selectedId ? "move"
@@ -553,7 +561,7 @@ export function EditorLayout() {
         <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary">
           <FileText className="h-4 w-4 text-primary-foreground" />
         </div>
-        <span className="hidden font-bold text-sm sm:block">PDFCraft</span>
+        <span className="hidden font-bold text-sm sm:block">PDF Editor</span>
         <Separator orientation="vertical" className="h-5" />
         <span className="max-w-[180px] truncate text-sm text-muted-foreground sm:max-w-xs">{fileName}</span>
         {pdfFile && <Badge variant="secondary" className="hidden text-xs sm:flex">{(pdfFile.size / 1024 / 1024).toFixed(1)} MB</Badge>}
@@ -625,7 +633,7 @@ export function EditorLayout() {
             <span className="min-w-[70px] text-center text-xs text-muted-foreground">{editorState.currentPage} / {editorState.totalPages}</span>
             <Button variant="ghost" size="icon" className="h-7 w-7" onClick={goToNextPage}  disabled={!pdfUrl}><ChevronRight className="h-3.5 w-3.5" /></Button>
             <Separator orientation="vertical" className="h-5" />
-            <Button variant="ghost" size="icon" className="h-7 w-7" onClick={() => setZoom(Math.max(25, editorState.zoom - 10))}><ZoomOut className="h-3.5 w-3.5" /></Button>
+            <Button variant="ghost" size="icon" className="h-7 w-7" onClick={() => setZoom(Math.max(50, editorState.zoom - 10))}><ZoomOut className="h-3.5 w-3.5" /></Button>
             <span className="min-w-[40px] text-center text-xs">{editorState.zoom}%</span>
             <Button variant="ghost" size="icon" className="h-7 w-7" onClick={() => setZoom(Math.min(200, editorState.zoom + 10))}><ZoomIn className="h-3.5 w-3.5" /></Button>
             <Separator orientation="vertical" className="h-5" />

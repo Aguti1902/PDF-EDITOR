@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-export const metadata: Metadata = { title: "Cookie Policy – PDFCraft" };
+export const metadata: Metadata = { title: "Cookie Policy – PDF Editor" };
 
 export default function CookiesPage() {
   return (

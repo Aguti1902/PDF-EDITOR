@@ -26,7 +26,15 @@ export default function ContactPage() {
 
   const onSubmit = async (data: ContactInput) => {
     try {
-      await new Promise((r) => setTimeout(r, 800));
+      const res = await fetch("/api/contact", {
+        method:  "POST",
+        headers: { "Content-Type": "application/json" },
+        body:    JSON.stringify(data),
+      });
+      if (!res.ok) {
+        const json = await res.json();
+        throw new Error(json.error ?? "send_failed");
+      }
       toast.success("Message sent! We'll reply within 24 hours.");
       form.reset();
     } catch {

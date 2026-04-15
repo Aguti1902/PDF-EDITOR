@@ -36,9 +36,12 @@ export async function POST(req: NextRequest) {
 
   // Saving is free for all authenticated users — subscription is only required to DOWNLOAD.
   if (id) {
-    // Update existing
+    // Verify ownership before updating
+    const existing = await prisma.document.findFirst({ where: { id, userId: session.userId } });
+    if (!existing) return NextResponse.json({ error: "Not found" }, { status: 404 });
+
     const doc = await prisma.document.update({
-      where: { id, userId: session.userId },
+      where: { id },
       data:  { title, fileData, fileSize: fileSize ?? 0, annotations: annotations ?? [], pageCount: pageCount ?? 1 },
     });
     return NextResponse.json({ document: doc });

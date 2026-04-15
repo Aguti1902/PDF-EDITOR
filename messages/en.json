@@ -61,16 +61,16 @@
   },
   "cta": {
     "title": "Edit and download your PDF now",
-    "subtitle": "Start your 2-day trial for just 0,50 €. Full access to all tools. Cancel before the trial ends and pay nothing more.",
-    "startBtn": "Start for 0,50 €",
+    "subtitle": "Start your 2-day free trial. Full access to all tools. Cancel before the trial ends and pay nothing more.",
+    "startBtn": "Start for free",
     "seePricing": "See Pricing",
-    "disclaimer": "2-day trial 0,50 € · then 49,90 €/month · Cancel anytime"
+    "disclaimer": "2-day free trial · then 49,90 €/month · Cancel anytime"
   },
   "faqs": {
     "title": "Frequently Asked Questions",
-    "subtitle": "Everything you need to know about PDFCraft.",
-    "q1": "Is PDFCraft free to use?",
-    "a1": "PDFCraft is a subscription service. You can open the editor and preview your document for free, but downloading requires an active subscription. Start for just 0,50 € for a 7-day full access trial, then 49,90 €/month.",
+    "subtitle": "Everything you need to know about PDF Editor.",
+    "q1": "Is PDF Editor free to use?",
+    "a1": "PDF Editor is a subscription service. You can open the editor and preview your document for free, but downloading requires an active subscription. Start for just 0,50 € for a 7-day full access trial, then 49,90 €/month.",
     "q2": "How does the trial work?",
     "a2": "Pay 0,50 € today and get full access to all tools for 2 days. After the trial, your subscription automatically renews at 49,90 €/month until cancelled. Cancel any time before the trial ends to pay nothing more.",
     "q3": "How do I cancel?",
@@ -78,12 +78,12 @@
     "q4": "Is my document safe?",
     "a4": "Yes. All uploads are encrypted with SSL. We never read or share your files. All uploaded files are permanently and automatically deleted from our servers after 2 hours.",
     "q5": "Do I need to install software?",
-    "a5": "No. PDFCraft works 100% in your browser — on any device, any OS. No downloads, no plugins required.",
+    "a5": "No. PDF Editor works 100% in your browser — on any device, any OS. No downloads, no plugins required.",
     "q6": "What file types are supported?",
     "a6": "PDF, Word (.doc, .docx), Excel (.xls, .xlsx), PowerPoint (.ppt, .pptx), JPG, PNG, GIF and WEBP depending on the tool."
   },
   "pricingPage": {
-    "title": "Start your PDFCraft subscription",
+    "title": "Start your PDF Editor subscription",
     "currency": "EUR",
     "today": "Today",
     "then": "Then",
@@ -205,7 +205,7 @@
   },
   "toolsGrid": {
     "title": "Everything you need for PDFs",
-    "subtitle": "21 professional PDF tools in one place. No software required.",
+    "subtitle": "30 professional PDF tools in one place. No software required.",
     "allTools": "All Tools",
     "editSign": "Edit & Sign",
     "organize": "Organize",
@@ -213,7 +213,7 @@
     "toPdf": "... to PDF"
   },
   "why": {
-    "title": "Why teams choose PDFCraft",
+    "title": "Why teams choose PDF Editor",
     "subtitle": "Built for professionals who need reliable, fast, and private PDF processing without complexity.",
     "f1t": "Bank-level security",
     "f1d": "All file transfers are encrypted with 256-bit SSL. Your documents are never stored beyond 2 hours and never shared.",
@@ -230,18 +230,18 @@
   },
   "testimonials": {
     "title": "Loved by professionals",
-    "subtitle": "Join hundreds of thousands of users who trust PDFCraft every day.",
-    "t1": "I use PDFCraft every single day for client contracts. The sign and fill tools are incredibly intuitive — faster than any desktop app I've tried.",
+    "subtitle": "Join hundreds of thousands of users who trust PDF Editor every day.",
+    "t1": "I use PDF Editor every single day for client contracts. The sign and fill tools are incredibly intuitive — faster than any desktop app I've tried.",
     "t1role": "Freelance Designer",
-    "t2": "We switched our entire team to PDFCraft for PDF processing. The batch convert feature alone saves us hours each week. The pricing is very fair.",
+    "t2": "We switched our entire team to PDF Editor for PDF processing. The batch convert feature alone saves us hours each week. The pricing is very fair.",
     "t2role": "Operations Manager",
     "t3": "The PDF to Word conversion is the most accurate I've found online. It handles complex legal formatting without issues.",
     "t3role": "Legal Assistant",
-    "t4": "I need to sign and merge contracts constantly. PDFCraft makes it effortless — works perfectly on my phone.",
+    "t4": "I need to sign and merge contracts constantly. PDF Editor makes it effortless — works perfectly on my phone.",
     "t4role": "Real Estate Agent",
     "t5": "The PDF to Word conversion is the most accurate I've found online. It handles complex legal formatting without issues.",
     "t5role": "Legal Assistant",
-    "t6": "Needed to compress large invoices before emailing. PDFCraft reduced a 15MB file to 1.2MB with no visible quality loss. Impressive.",
+    "t6": "Needed to compress large invoices before emailing. PDF Editor reduced a 15MB file to 1.2MB with no visible quality loss. Impressive.",
     "t6role": "Small Business Owner"
   },
   "trust": {
@@ -277,7 +277,7 @@
     "signInLink": "Sign in",
     "ssl": "Secured with 256-bit SSL encryption",
     "sideTitle": "Start working with PDFs today",
-    "sideSubtitle": "Join 500,000+ professionals who use PDFCraft to edit, sign, and convert PDFs daily."
+    "sideSubtitle": "Join 500,000+ professionals who use PDF Editor to edit, sign, and convert PDFs daily."
   },
   "login": {
     "title": "Welcome back",
@@ -292,7 +292,7 @@
     "ssl": "Secured with 256-bit SSL encryption",
     "sideTitle": "All your PDF tools in one place",
     "sideSubtitle": "Edit, sign, convert, merge and compress PDFs online. No software needed.",
-    "feat1": "21+ professional PDF tools",
+    "feat1": "30+ professional PDF tools",
     "feat2": "Unlimited downloads with Premium",
     "feat3": "Secure & private — files auto-deleted",
     "feat4": "Works on any device, any browser"

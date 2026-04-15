@@ -86,7 +86,7 @@ export function CompressPdfProcessor() {
             <button onClick={() => setFile(null)} className="text-xs text-muted-foreground hover:text-destructive">Change</button>
           </div>
           <p className="text-xs text-muted-foreground">
-            PDFCraft removes redundant data and optimizes the PDF structure.
+            PDF Editor removes redundant data and optimizes the PDF structure.
           </p>
           <Button size="lg" className="w-full gap-2" onClick={handleCompress} disabled={processing}>
             {processing ? <><Loader2 className="h-4 w-4 animate-spin" />Compressing…</> : <>Compress PDF</>}

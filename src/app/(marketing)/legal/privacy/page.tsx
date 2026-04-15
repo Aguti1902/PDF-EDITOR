@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { SITE } from "@/config/seo";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy – PDFCraft",
-  description: "Read PDFCraft's Privacy Policy.",
+  title: "Privacy Policy – PDF Editor",
+  description: "Read PDF Editor's Privacy Policy.",
 };
 
 export default function PrivacyPage() {

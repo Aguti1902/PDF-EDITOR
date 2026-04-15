@@ -12,5 +12,5 @@ export async function mergePdfs(files: File[]): Promise<Blob> {
   }
 
   const out = await merged.save();
-  return new Blob([out.buffer as ArrayBuffer], { type: "application/pdf" });
+  return new Blob([out], { type: "application/pdf" });
 }

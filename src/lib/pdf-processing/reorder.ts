@@ -8,5 +8,5 @@ export async function reorderPdfPages(file: File, newOrder: number[]): Promise<B
   const pages = await out.copyPages(src, newOrder);
   pages.forEach(p => out.addPage(p));
   const saved = await out.save();
-  return new Blob([saved.buffer as ArrayBuffer], { type: "application/pdf" });
+  return new Blob([saved], { type: "application/pdf" });
 }

@@ -16,29 +16,41 @@ import * as Icons from "lucide-react";
 import dynamic from "next/dynamic";
 
 // Lazy-load processors to avoid bundling heavy libs on every page
-const MergePdfProcessor     = dynamic(() => import("./processors/MergePdfProcessor").then(m => ({ default: m.MergePdfProcessor })), { ssr: false });
-const SplitPdfProcessor     = dynamic(() => import("./processors/SplitPdfProcessor").then(m => ({ default: m.SplitPdfProcessor })), { ssr: false });
-const CompressPdfProcessor  = dynamic(() => import("./processors/CompressPdfProcessor").then(m => ({ default: m.CompressPdfProcessor })), { ssr: false });
-const ReorderPagesProcessor = dynamic(() => import("./processors/ReorderPagesProcessor").then(m => ({ default: m.ReorderPagesProcessor })), { ssr: false });
-const PdfToImageProcessor   = dynamic(() => import("./processors/PdfToImageProcessor").then(m => ({ default: m.PdfToImageProcessor })), { ssr: false });
-const ImageToPdfProcessor   = dynamic(() => import("./processors/ImageToPdfProcessor").then(m => ({ default: m.ImageToPdfProcessor })), { ssr: false });
-const WordToPdfProcessor    = dynamic(() => import("./processors/WordToPdfProcessor").then(m => ({ default: m.WordToPdfProcessor })), { ssr: false });
-const ExcelToPdfProcessor   = dynamic(() => import("./processors/ExcelToPdfProcessor").then(m => ({ default: m.ExcelToPdfProcessor })), { ssr: false });
-const PdfToWordProcessor    = dynamic(() => import("./processors/PdfToWordProcessor").then(m => ({ default: m.PdfToWordProcessor })), { ssr: false });
+const MergePdfProcessor       = dynamic(() => import("./processors/MergePdfProcessor").then(m => ({ default: m.MergePdfProcessor })), { ssr: false });
+const SplitPdfProcessor       = dynamic(() => import("./processors/SplitPdfProcessor").then(m => ({ default: m.SplitPdfProcessor })), { ssr: false });
+const CompressPdfProcessor    = dynamic(() => import("./processors/CompressPdfProcessor").then(m => ({ default: m.CompressPdfProcessor })), { ssr: false });
+const ReorderPagesProcessor   = dynamic(() => import("./processors/ReorderPagesProcessor").then(m => ({ default: m.ReorderPagesProcessor })), { ssr: false });
+const PdfToImageProcessor     = dynamic(() => import("./processors/PdfToImageProcessor").then(m => ({ default: m.PdfToImageProcessor })), { ssr: false });
+const ImageToPdfProcessor     = dynamic(() => import("./processors/ImageToPdfProcessor").then(m => ({ default: m.ImageToPdfProcessor })), { ssr: false });
+const WordToPdfProcessor      = dynamic(() => import("./processors/WordToPdfProcessor").then(m => ({ default: m.WordToPdfProcessor })), { ssr: false });
+const ExcelToPdfProcessor     = dynamic(() => import("./processors/ExcelToPdfProcessor").then(m => ({ default: m.ExcelToPdfProcessor })), { ssr: false });
+const PdfToWordProcessor      = dynamic(() => import("./processors/PdfToWordProcessor").then(m => ({ default: m.PdfToWordProcessor })), { ssr: false });
+const WatermarkPdfProcessor   = dynamic(() => import("./processors/WatermarkPdfProcessor").then(m => ({ default: m.WatermarkPdfProcessor })), { ssr: false });
+const CompressImageProcessor  = dynamic(() => import("./processors/CompressImageProcessor").then(m => ({ default: m.CompressImageProcessor })), { ssr: false });
+const PngToPdfProcessor       = dynamic(() => import("./processors/PngToPdfProcessor").then(m => ({ default: m.PngToPdfProcessor })), { ssr: false });
+const PdfToExcelProcessor     = dynamic(() => import("./processors/PdfToExcelProcessor").then(m => ({ default: m.PdfToExcelProcessor })), { ssr: false });
+const PptxToPdfProcessor      = dynamic(() => import("./processors/PptxToPdfProcessor").then(m => ({ default: m.PptxToPdfProcessor })), { ssr: false });
+const PdfToPptxProcessor      = dynamic(() => import("./processors/PdfToPptxProcessor").then(m => ({ default: m.PdfToPptxProcessor })), { ssr: false });
 
 function getProcessor(slug: string): React.ReactNode {
   switch (slug) {
-    case "merge-pdf":     return <MergePdfProcessor />;
-    case "split-pdf":     return <SplitPdfProcessor />;
-    case "compress-pdf":  return <CompressPdfProcessor />;
-    case "reorder-pages": return <ReorderPagesProcessor />;
-    case "pdf-to-jpg":    return <PdfToImageProcessor format="jpeg" />;
-    case "pdf-to-png":    return <PdfToImageProcessor format="png" />;
-    case "jpg-to-pdf":    return <ImageToPdfProcessor />;
-    case "word-to-pdf":   return <WordToPdfProcessor />;
-    case "excel-to-pdf":  return <ExcelToPdfProcessor />;
-    case "pdf-to-word":   return <PdfToWordProcessor />;
-    default:              return null;
+    case "merge-pdf":          return <MergePdfProcessor />;
+    case "split-pdf":          return <SplitPdfProcessor />;
+    case "compress-pdf":       return <CompressPdfProcessor />;
+    case "reorder-pages":      return <ReorderPagesProcessor />;
+    case "pdf-to-jpg":         return <PdfToImageProcessor format="jpeg" />;
+    case "pdf-to-png":         return <PdfToImageProcessor format="png" />;
+    case "jpg-to-pdf":         return <ImageToPdfProcessor />;
+    case "png-to-pdf":         return <PngToPdfProcessor />;
+    case "word-to-pdf":        return <WordToPdfProcessor />;
+    case "excel-to-pdf":       return <ExcelToPdfProcessor />;
+    case "pdf-to-word":        return <PdfToWordProcessor />;
+    case "watermark-pdf":      return <WatermarkPdfProcessor />;
+    case "compress-image":     return <CompressImageProcessor />;
+    case "pdf-to-excel":       return <PdfToExcelProcessor />;
+    case "powerpoint-to-pdf":  return <PptxToPdfProcessor />;
+    case "pdf-to-powerpoint":  return <PdfToPptxProcessor />;
+    default:                   return null;
   }
 }
 
@@ -94,7 +106,12 @@ export function ToolPage({ tool }: ToolPageProps) {
       "image/png": [".png"],
     },
     "convert-from": { "application/pdf": [".pdf"] },
-    edit:     { "application/pdf": [".pdf"] },
+    edit: {
+      "application/pdf": [".pdf"],
+      "image/jpeg": [".jpg", ".jpeg"],
+      "image/png": [".png"],
+      "image/webp": [".webp"],
+    },
     organize: { "application/pdf": [".pdf"] },
   };
 
@@ -193,7 +210,7 @@ export function ToolPage({ tool }: ToolPageProps) {
         {/* Benefits */}
         <section className="py-14 border-t">
           <div className="container mx-auto max-w-5xl px-4">
-            <h2 className="mb-8 text-center text-2xl font-bold">Why use PDFCraft for {tool.name}?</h2>
+            <h2 className="mb-8 text-center text-2xl font-bold">Why use PDF Editor for {tool.name}?</h2>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {tool.benefits.map((benefit) => (
                 <div key={benefit} className="flex items-start gap-2.5 rounded-lg border bg-card p-4">

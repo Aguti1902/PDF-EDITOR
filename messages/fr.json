@@ -61,16 +61,16 @@
   },
   "cta": {
     "title": "Éditez et téléchargez votre PDF maintenant",
-    "subtitle": "Démarrez votre essai de 2 jours pour seulement 0,50 €. Accès complet à tous les outils. Annulez avant la fin de l'essai et ne payez rien de plus.",
-    "startBtn": "Commencer pour 0,50 €",
+    "subtitle": "Démarrez votre essai gratuit de 2 jours. Accès complet à tous les outils. Annulez avant la fin de l'essai et ne payez rien de plus.",
+    "startBtn": "Commencer gratuitement",
     "seePricing": "Voir les tarifs",
-    "disclaimer": "Essai de 2 jours 0,50 € · puis 49,90 €/mois · Annulez à tout moment"
+    "disclaimer": "Essai de 2 jours GRATUIT · puis 49,90 €/mois · Annulez à tout moment"
   },
   "faqs": {
     "title": "Questions fréquemment posées",
-    "subtitle": "Tout ce que vous devez savoir sur PDFCraft.",
-    "q1": "PDFCraft est-il gratuit ?",
-    "a1": "PDFCraft est un service d'abonnement. Vous pouvez ouvrir l'éditeur et prévisualiser votre document gratuitement, mais le téléchargement nécessite un abonnement actif. Commencez pour seulement 0,50 € avec un essai de 2 jours d'accès complet, puis 49,90 €/mois.",
+    "subtitle": "Tout ce que vous devez savoir sur PDF Editor.",
+    "q1": "PDF Editor est-il gratuit ?",
+    "a1": "PDF Editor est un service d'abonnement. Vous pouvez ouvrir l'éditeur et prévisualiser votre document gratuitement, mais le téléchargement nécessite un abonnement actif. Commencez pour seulement 0,50 € avec un essai de 2 jours d'accès complet, puis 49,90 €/mois.",
     "q2": "Comment fonctionne l'essai ?",
     "a2": "Payez 0,50 € aujourd'hui et accédez à tous les outils pendant 2 jours. Après l'essai, votre abonnement se renouvelle automatiquement à 49,90 €/mois jusqu'à l'annulation.",
     "q3": "Comment annuler ?",
@@ -78,12 +78,12 @@
     "q4": "Mes documents sont-ils en sécurité ?",
     "a4": "Oui. Tous les téléchargements sont chiffrés avec SSL. Nous ne lisons ni ne partageons jamais vos fichiers. Ils sont supprimés automatiquement après 2 heures.",
     "q5": "Dois-je installer un logiciel ?",
-    "a5": "Non. PDFCraft fonctionne 100 % dans votre navigateur, sur n'importe quel appareil et système d'exploitation.",
+    "a5": "Non. PDF Editor fonctionne 100 % dans votre navigateur, sur n'importe quel appareil et système d'exploitation.",
     "q6": "Quels types de fichiers sont pris en charge ?",
     "a6": "PDF, Word (.doc, .docx), Excel (.xls, .xlsx), PowerPoint (.ppt, .pptx), JPG, PNG, GIF et WEBP selon l'outil."
   },
   "pricingPage": {
-    "title": "Démarrez votre abonnement PDFCraft",
+    "title": "Démarrez votre abonnement PDF Editor",
     "currency": "EUR",
     "today": "Aujourd'hui",
     "then": "Ensuite",
@@ -213,7 +213,7 @@
     "toPdf": "... en PDF"
   },
   "why": {
-    "title": "Pourquoi les équipes choisissent PDFCraft",
+    "title": "Pourquoi les équipes choisissent PDF Editor",
     "subtitle": "Conçu pour les professionnels qui ont besoin d'un traitement PDF fiable, rapide et privé.",
     "f1t": "Sécurité bancaire",
     "f1d": "Tous les transferts sont chiffrés avec SSL 256 bits. Vos documents ne sont jamais stockés plus de 2 heures.",
@@ -230,18 +230,18 @@
   },
   "testimonials": {
     "title": "Plébiscité par les professionnels",
-    "subtitle": "Rejoignez des centaines de milliers d'utilisateurs qui font confiance à PDFCraft chaque jour.",
-    "t1": "J'utilise PDFCraft chaque jour pour les contrats clients. Les outils de signature sont incroyablement intuitifs.",
+    "subtitle": "Rejoignez des centaines de milliers d'utilisateurs qui font confiance à PDF Editor chaque jour.",
+    "t1": "J'utilise PDF Editor chaque jour pour les contrats clients. Les outils de signature sont incroyablement intuitifs.",
     "t1role": "Designer freelance",
-    "t2": "Nous avons migré toute notre équipe vers PDFCraft. La conversion par lots seule nous fait gagner des heures.",
+    "t2": "Nous avons migré toute notre équipe vers PDF Editor. La conversion par lots seule nous fait gagner des heures.",
     "t2role": "Directeur des opérations",
     "t3": "La conversion PDF en Word est la plus précise que j'aie trouvée en ligne.",
     "t3role": "Assistante juridique",
-    "t4": "Je dois signer et fusionner des contrats constamment. PDFCraft rend cela sans effort.",
+    "t4": "Je dois signer et fusionner des contrats constamment. PDF Editor rend cela sans effort.",
     "t4role": "Agent immobilier",
     "t5": "La conversion PDF vers Word est la plus précise que j'aie trouvée.",
     "t5role": "Assistante juridique",
-    "t6": "PDFCraft a réduit un fichier de 15 Mo à 1,2 Mo sans perte visible.",
+    "t6": "PDF Editor a réduit un fichier de 15 Mo à 1,2 Mo sans perte visible.",
     "t6role": "Chef d'entreprise"
   },
   "trust": {
@@ -277,7 +277,7 @@
     "signInLink": "Se connecter",
     "ssl": "Sécurisé avec le chiffrement SSL 256 bits",
     "sideTitle": "Commencez à travailler avec des PDFs aujourd'hui",
-    "sideSubtitle": "Rejoignez 500 000+ professionnels qui utilisent PDFCraft."
+    "sideSubtitle": "Rejoignez 500 000+ professionnels qui utilisent PDF Editor."
   },
   "login": {
     "title": "Bon retour",

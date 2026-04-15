@@ -31,7 +31,7 @@ export function WhySection() {
       <div className="container mx-auto max-w-7xl px-4">
         <div className="mb-12 text-center">
           <h2 className="mb-3 text-3xl font-extrabold tracking-tight lg:text-4xl">
-            {w?.title ?? "Why teams choose PDFCraft"}
+            {w?.title ?? "Why teams choose PDF Editor"}
           </h2>
           <p className="mx-auto max-w-xl text-muted-foreground">
             {w?.subtitle ?? "Built for professionals who need reliable, fast, and private PDF processing."}

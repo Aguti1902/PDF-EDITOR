@@ -77,7 +77,7 @@ export function ReorderPagesProcessor() {
             <button onClick={() => setFile(null)} className="text-xs text-muted-foreground hover:text-destructive">Change</button>
           </div>
 
-          <p className="text-xs text-muted-foreground">Drag pages to reorder, then click Apply.</p>
+          <p className="text-xs text-muted-foreground">Use ↑ ↓ buttons to reorder pages, then click Apply.</p>
 
           <div className="space-y-1.5 max-h-64 overflow-y-auto pr-1">
             {order.map((pageIdx, pos) => (

@@ -38,10 +38,6 @@ export function DashboardShell({ children, user }: DashboardShellProps) {
     { href: "/dashboard/profile", icon: User, label: nav?.myAccount ?? "Mi cuenta" },
   ];
 
-  const isActive = (href: string, exact?: boolean) =>
-    exact ? pathname === href : pathname.startsWith(href) && pathname !== "/dashboard";
-
-  // Special case: /dashboard exact match
   const isActiveItem = (item: typeof navItems[0]) =>
     item.exact
       ? pathname === item.href
@@ -62,7 +58,7 @@ export function DashboardShell({ children, user }: DashboardShellProps) {
           <div className="flex h-7 w-7 items-center justify-center rounded-md bg-[#2563EB]">
             <FileText className="h-4 w-4 text-white" />
           </div>
-          <span className="font-bold text-sm tracking-tight">PDFCraft</span>
+          <span className="font-bold text-sm tracking-tight">PDF Editor</span>
         </Link>
 
         {/* Main nav */}

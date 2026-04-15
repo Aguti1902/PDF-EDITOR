@@ -84,28 +84,37 @@ export async function POST(req: NextRequest) {
         // Try to find the user by Stripe customer ID
         const user = await prisma.user.findFirst({ where: { stripeCustomerId: customerId } });
 
-        await prisma.subscription.upsert({
-          where: { stripeSubscriptionId: sub.id },
-          update: {
-            status:                   sub.status,
-            stripePriceId:            sub.items.data[0]?.price.id ?? "",
-            stripeCurrentPeriodStart: new Date(sub.current_period_start * 1000),
-            stripeCurrentPeriodEnd:   new Date(sub.current_period_end   * 1000),
-            stripeCancelAtPeriodEnd:  sub.cancel_at_period_end,
-            trialEnd: sub.trial_end ? new Date(sub.trial_end * 1000) : null,
-          },
-          create: {
-            userId:               user?.id ?? "unknown",
-            stripeCustomerId:     customerId,
-            stripeSubscriptionId: sub.id,
-            status:               sub.status,
-            stripePriceId:        sub.items.data[0]?.price.id ?? "",
-            stripeCurrentPeriodStart: new Date(sub.current_period_start * 1000),
-            stripeCurrentPeriodEnd:   new Date(sub.current_period_end   * 1000),
-            stripeCancelAtPeriodEnd:  sub.cancel_at_period_end,
-            trialEnd: sub.trial_end ? new Date(sub.trial_end * 1000) : null,
-          },
-        });
+        const existingSub = await prisma.subscription.findUnique({ where: { stripeSubscriptionId: sub.id } });
+
+        if (existingSub) {
+          await prisma.subscription.update({
+            where: { stripeSubscriptionId: sub.id },
+            data: {
+              status:                   sub.status,
+              stripePriceId:            sub.items.data[0]?.price.id ?? "",
+              stripeCurrentPeriodStart: new Date(sub.current_period_start * 1000),
+              stripeCurrentPeriodEnd:   new Date(sub.current_period_end   * 1000),
+              stripeCancelAtPeriodEnd:  sub.cancel_at_period_end,
+              trialEnd: sub.trial_end ? new Date(sub.trial_end * 1000) : null,
+            },
+          });
+        } else if (user) {
+          await prisma.subscription.create({
+            data: {
+              userId:               user.id,
+              stripeCustomerId:     customerId,
+              stripeSubscriptionId: sub.id,
+              status:               sub.status,
+              stripePriceId:        sub.items.data[0]?.price.id ?? "",
+              stripeCurrentPeriodStart: new Date(sub.current_period_start * 1000),
+              stripeCurrentPeriodEnd:   new Date(sub.current_period_end   * 1000),
+              stripeCancelAtPeriodEnd:  sub.cancel_at_period_end,
+              trialEnd: sub.trial_end ? new Date(sub.trial_end * 1000) : null,
+            },
+          });
+        } else {
+          console.warn("[webhook] No user found for customerId:", customerId, "— skipping subscription create");
+        }
 
         console.log("[webhook] Subscription upserted:", sub.id, sub.status);
         break;

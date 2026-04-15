@@ -69,7 +69,7 @@ export async function pdfToWord(file: File): Promise<Blob> {
   const doc = new Document({ sections: [{ children: docChildren }] });
   const buffer = await Packer.toBuffer(doc);
 
-  return new Blob([buffer.buffer as ArrayBuffer], {
+  return new Blob([buffer instanceof Uint8Array ? buffer : new Uint8Array(buffer)], {
     type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
   });
 }

@@ -47,7 +47,7 @@ export async function createCheckoutSession({
     ? {
         price_data: {
           currency:     currencyPricing.currency.toLowerCase(),
-          product_data: { name: "PDFCraft — Monthly Subscription" },
+          product_data: { name: "PDF Editor — Monthly Subscription" },
           recurring:    { interval: "month" as const },
           unit_amount:  Math.round(currencyPricing.monthlyAmount * 100),
         },
@@ -60,7 +60,7 @@ export async function createCheckoutSession({
     ? [{
         price_data: {
           currency:     currencyPricing.currency.toLowerCase(),
-          product_data: { name: `PDFCraft — ${trialDays ?? 2}-Day Trial` },
+          product_data: { name: `PDF Editor — ${trialDays ?? 2}-Day Trial` },
           unit_amount:  Math.round(currencyPricing.trialAmount * 100),
         },
         quantity: 1,
@@ -113,7 +113,7 @@ export async function createEmbeddedCheckoutSession({
     ? {
         price_data: {
           currency:     currencyPricing.currency.toLowerCase(),
-          product_data: { name: "PDFCraft — Monthly Subscription" },
+          product_data: { name: "PDF Editor — Monthly Subscription" },
           recurring:    { interval: "month" as const },
           unit_amount:  Math.round(currencyPricing.monthlyAmount * 100),
         },

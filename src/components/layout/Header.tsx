@@ -32,55 +32,81 @@ import {
   ArrowUpDown,
   FileCode,
   FileImage,
-  FileJson,
   Table,
   Monitor,
   LayoutDashboard,
   LogOut,
   User,
+  Stamp,
+  Crop,
+  ScanText,
+  Sheet as SheetIcon,
+  Image as ImageIcon,
+  LayoutTemplate,
+  Presentation,
+  ArrowRight,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { LanguageSwitcher } from "@/components/shared/LanguageSwitcher";
 import { useLanguage } from "@/contexts/LanguageContext";
 
-const toolsMenuConfig = [
-  {
-    key: "editAnnotate" as const,
-    items: [
-      { key: "editPdf", href: "/edit-pdf", icon: Pencil },
-      { key: "signPdf", href: "/sign-pdf", icon: PenLine },
-      { key: "fillForms", href: "/fill-pdf", icon: ClipboardList },
-      { key: "annotate", href: "/annotate-pdf", icon: MessageSquare },
-      { key: "addText", href: "/add-text-pdf", icon: ALargeSmall },
-      { key: "highlight", href: "/highlight-pdf", icon: Highlighter },
-      { key: "draw", href: "/draw-pdf", icon: Paintbrush },
-      { key: "addImage", href: "/add-image-pdf", icon: ImagePlus },
-    ],
-  },
-  {
-    key: "organize" as const,
-    items: [
-      { key: "merge", href: "/merge-pdf", icon: Layers },
-      { key: "split", href: "/split-pdf", icon: Scissors },
-      { key: "compress", href: "/compress-pdf", icon: Minimize2 },
-      { key: "rotate", href: "/rotate-pdf", icon: RotateCw },
-      { key: "deletePages", href: "/delete-pages", icon: Trash2 },
-      { key: "reorder", href: "/reorder-pages", icon: ArrowUpDown },
-    ],
-  },
-  {
-    key: "convertPdf" as const,
-    items: [
-      { key: "pdfToWord", href: "/pdf-to-word", icon: FileCode },
-      { key: "pdfToJpg", href: "/pdf-to-jpg", icon: FileImage },
-      { key: "pdfToPng", href: "/pdf-to-png", icon: FileJson },
-      { key: "wordToPdf", href: "/word-to-pdf", icon: FileCode },
-      { key: "jpgToPdf", href: "/jpg-to-pdf", icon: FileImage },
-      { key: "excelToPdf", href: "/excel-to-pdf", icon: Table },
-      { key: "pptToPdf", href: "/ppt-to-pdf", icon: Monitor },
-    ],
-  },
-];
+// ── Dropdown columns matching the reference design ───────────────────────────
+const editToolsCol = {
+  label: "Editar PDF",
+  color: "#2563EB",
+  items: [
+    { label: "Edit PDF",            href: "/edit-pdf",         icon: Pencil },
+    { label: "Sign PDF",            href: "/sign-pdf",         icon: PenLine },
+    { label: "Add Watermark",       href: "/watermark-pdf",    icon: Stamp },
+    { label: "Annotate PDF",        href: "/annotate-pdf",     icon: MessageSquare },
+    { label: "Highlight PDF",       href: "/highlight-pdf",    icon: Highlighter },
+    { label: "Draw on PDF",         href: "/draw-pdf",         icon: Paintbrush },
+    { label: "Add Image to PDF",    href: "/add-image-pdf",    icon: ImagePlus },
+    { label: "Add Text to PDF",     href: "/add-text-pdf",     icon: ALargeSmall },
+    { label: "Fill PDF Forms",      href: "/fill-pdf",         icon: ClipboardList },
+    { label: "OCR PDF",             href: "/ocr-pdf",          icon: ScanText },
+    { label: "Create Template",     href: "/create-template",  icon: LayoutTemplate },
+  ],
+};
+
+const organizeToolsCol = {
+  label: "Organizar PDF",
+  color: "#7C3AED",
+  items: [
+    { label: "Merge PDF",           href: "/merge-pdf",        icon: Layers },
+    { label: "Split PDF",           href: "/split-pdf",        icon: Scissors },
+    { label: "Compress PDF",        href: "/compress-pdf",     icon: Minimize2 },
+    { label: "Rotate PDF",          href: "/rotate-pdf",       icon: RotateCw },
+    { label: "Crop PDF",            href: "/crop-pdf",         icon: Crop },
+    { label: "Delete Pages",        href: "/delete-pages",     icon: Trash2 },
+    { label: "Reorder Pages",       href: "/reorder-pages",    icon: ArrowUpDown },
+    { label: "Compress Image",      href: "/compress-image",   icon: ImageIcon },
+  ],
+};
+
+const convertFromCol = {
+  label: "Convertir de PDF",
+  color: "#059669",
+  items: [
+    { label: "PDF to Word",         href: "/pdf-to-word",          icon: FileCode },
+    { label: "PDF to Excel",        href: "/pdf-to-excel",         icon: SheetIcon },
+    { label: "PDF to PowerPoint",   href: "/pdf-to-powerpoint",    icon: Monitor },
+    { label: "PDF to JPG",          href: "/pdf-to-jpg",           icon: FileImage },
+    { label: "PDF to PNG",          href: "/pdf-to-png",           icon: FileImage },
+  ],
+};
+
+const convertToCol = {
+  label: "Convertir a PDF",
+  color: "#D97706",
+  items: [
+    { label: "Word to PDF",         href: "/word-to-pdf",          icon: FileCode },
+    { label: "Excel to PDF",        href: "/excel-to-pdf",         icon: Table },
+    { label: "PowerPoint to PDF",   href: "/powerpoint-to-pdf",    icon: Presentation },
+    { label: "JPG to PDF",          href: "/jpg-to-pdf",           icon: FileImage },
+    { label: "PNG to PDF",          href: "/png-to-pdf",           icon: FileImage },
+  ],
+};
 
 interface UserInfo {
   email: string;
@@ -119,7 +145,7 @@ export function Header() {
           <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
             <FileText className="h-4 w-4" />
           </div>
-          <span className="gradient-text">PDFCraft</span>
+          <span className="gradient-text">PDF Editor</span>
         </Link>
 
         {/* Desktop Nav */}
@@ -131,33 +157,102 @@ export function Header() {
                 <ChevronDown className="h-3.5 w-3.5 opacity-70" />
               </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="start" className="w-[680px] p-5" sideOffset={8}>
-              <div className="grid grid-cols-3 gap-6">
-                {toolsMenuConfig.map((group) => (
-                  <div key={group.key}>
-                    <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                      {nav?.[group.key] ?? group.key}
-                    </p>
-                    <div className="space-y-0.5">
-                      {group.items.map((item) => {
-                        const Icon = item.icon;
-                        return (
-                          <DropdownMenuItem key={item.href} asChild>
-                            <Link
-                              href={item.href}
-                              className="flex items-center gap-2.5 rounded-md px-2 py-1.5 text-sm hover:bg-accent"
-                            >
-                              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary">
-                                <Icon className="h-3.5 w-3.5" />
-                              </span>
-                              <span>{tools?.[item.key as keyof typeof tools] ?? item.key}</span>
-                            </Link>
-                          </DropdownMenuItem>
-                        );
-                      })}
-                    </div>
+            <DropdownMenuContent align="start" className="w-[860px] p-6" sideOffset={8}>
+              <div className="grid grid-cols-4 gap-6">
+                {/* Column 1: Edit */}
+                <div>
+                  <p className="mb-3 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider" style={{ color: editToolsCol.color }}>
+                    {editToolsCol.label}
+                  </p>
+                  <div className="space-y-0.5">
+                    {editToolsCol.items.map((item) => {
+                      const Icon = item.icon;
+                      return (
+                        <DropdownMenuItem key={item.href} asChild>
+                          <Link href={item.href} className="flex items-center gap-2 rounded-md px-2 py-1.5 text-sm hover:bg-accent">
+                            <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded bg-primary/10 text-primary">
+                              <Icon className="h-3 w-3" />
+                            </span>
+                            <span>{item.label}</span>
+                          </Link>
+                        </DropdownMenuItem>
+                      );
+                    })}
                   </div>
-                ))}
+                </div>
+                {/* Column 2: Organize */}
+                <div>
+                  <p className="mb-3 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider" style={{ color: organizeToolsCol.color }}>
+                    {organizeToolsCol.label}
+                  </p>
+                  <div className="space-y-0.5">
+                    {organizeToolsCol.items.map((item) => {
+                      const Icon = item.icon;
+                      return (
+                        <DropdownMenuItem key={item.href} asChild>
+                          <Link href={item.href} className="flex items-center gap-2 rounded-md px-2 py-1.5 text-sm hover:bg-accent">
+                            <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded bg-purple-100 text-purple-600">
+                              <Icon className="h-3 w-3" />
+                            </span>
+                            <span>{item.label}</span>
+                          </Link>
+                        </DropdownMenuItem>
+                      );
+                    })}
+                  </div>
+                </div>
+                {/* Column 3: Convert from PDF */}
+                <div>
+                  <p className="mb-3 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider" style={{ color: convertFromCol.color }}>
+                    {convertFromCol.label}
+                  </p>
+                  <div className="space-y-0.5">
+                    {convertFromCol.items.map((item) => {
+                      const Icon = item.icon;
+                      return (
+                        <DropdownMenuItem key={item.href} asChild>
+                          <Link href={item.href} className="flex items-center gap-2 rounded-md px-2 py-1.5 text-sm hover:bg-accent">
+                            <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded bg-green-100 text-green-700">
+                              <Icon className="h-3 w-3" />
+                            </span>
+                            <span>{item.label}</span>
+                          </Link>
+                        </DropdownMenuItem>
+                      );
+                    })}
+                    <DropdownMenuItem asChild>
+                      <Link href="/#tools" className="flex items-center gap-1.5 px-2 py-1.5 text-xs text-primary font-medium hover:bg-accent rounded-md">
+                        Ver todo <ArrowRight className="h-3 w-3" />
+                      </Link>
+                    </DropdownMenuItem>
+                  </div>
+                </div>
+                {/* Column 4: Convert to PDF */}
+                <div>
+                  <p className="mb-3 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider" style={{ color: convertToCol.color }}>
+                    {convertToCol.label}
+                  </p>
+                  <div className="space-y-0.5">
+                    {convertToCol.items.map((item) => {
+                      const Icon = item.icon;
+                      return (
+                        <DropdownMenuItem key={item.href} asChild>
+                          <Link href={item.href} className="flex items-center gap-2 rounded-md px-2 py-1.5 text-sm hover:bg-accent">
+                            <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded bg-amber-100 text-amber-700">
+                              <Icon className="h-3 w-3" />
+                            </span>
+                            <span>{item.label}</span>
+                          </Link>
+                        </DropdownMenuItem>
+                      );
+                    })}
+                    <DropdownMenuItem asChild>
+                      <Link href="/#tools" className="flex items-center gap-1.5 px-2 py-1.5 text-xs text-primary font-medium hover:bg-accent rounded-md">
+                        Ver todo <ArrowRight className="h-3 w-3" />
+                      </Link>
+                    </DropdownMenuItem>
+                  </div>
+                </div>
               </div>
             </DropdownMenuContent>
           </DropdownMenu>
@@ -269,10 +364,10 @@ export function Header() {
                   </Button>
                 </div>
 
-                {toolsMenuConfig.map((group) => (
-                  <div key={group.key}>
-                    <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                      {nav?.[group.key] ?? group.key}
+                {[editToolsCol, organizeToolsCol, convertFromCol, convertToCol].map((group) => (
+                  <div key={group.label}>
+                    <p className="mb-2 text-xs font-bold uppercase tracking-wider" style={{ color: group.color }}>
+                      {group.label}
                     </p>
                     <div className="space-y-0.5">
                       {group.items.map((item) => {
@@ -289,7 +384,7 @@ export function Header() {
                               <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded bg-primary/10 text-primary">
                                 <Icon className="h-3 w-3" />
                               </span>
-                              {tools?.[item.key as keyof typeof tools] ?? item.key}
+                              {item.label}
                             </Link>
                           </Button>
                         );

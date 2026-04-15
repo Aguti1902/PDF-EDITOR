@@ -8,7 +8,7 @@ export function HomeFaqs() {
   const f = messages ? t("faqs") : null;
 
   const faqs = [
-    { question: f?.q1 ?? "Is PDFCraft free to use?", answer: f?.a1 ?? "" },
+    { question: f?.q1 ?? "Is PDF Editor free to use?", answer: f?.a1 ?? "" },
     { question: f?.q2 ?? "How does the trial work?", answer: f?.a2 ?? "" },
     { question: f?.q3 ?? "How do I cancel?", answer: f?.a3 ?? "" },
     { question: f?.q4 ?? "Is my document safe?", answer: f?.a4 ?? "" },
@@ -24,7 +24,7 @@ export function HomeFaqs() {
             {f?.title ?? "Frequently Asked Questions"}
           </h2>
           <p className="text-muted-foreground">
-            {f?.subtitle ?? "Everything you need to know about PDFCraft."}
+            {f?.subtitle ?? "Everything you need to know about PDF Editor."}
           </p>
         </div>
         <FaqAccordion items={faqs} />

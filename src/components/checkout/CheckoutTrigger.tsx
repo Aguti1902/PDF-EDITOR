@@ -52,7 +52,7 @@ function CheckoutTriggerInner() {
       userEmail={email}
       userName={name}
       hadSubscription={hadSubscription}
-      toolName="PDFCraft Premium"
+      toolName="PDF Editor Premium"
     />
   );
 }

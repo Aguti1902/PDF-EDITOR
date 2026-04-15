@@ -34,7 +34,7 @@ export async function POST(req: NextRequest) {
       : ({
           price_data: {
             currency:     currencyCode.toLowerCase(),
-            product_data: { name: "PDFCraft Premium" },
+            product_data: { name: "PDF Editor Premium" },
             recurring:    { interval: "month" as const },
             unit_amount:  Math.round(currencyConfig.monthlyAmount * 100),
           },

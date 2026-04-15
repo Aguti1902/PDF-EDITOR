@@ -17,7 +17,7 @@ export async function splitPdfByPages(
   copied.forEach(p => out.addPage(p));
   const saved = await out.save();
   return {
-    blob: new Blob([saved.buffer as ArrayBuffer], { type: "application/pdf" }),
+    blob: new Blob([saved], { type: "application/pdf" }),
     name: `split_pages_${pageIndices.map(i => i + 1).join("-")}.pdf`,
   };
 }
@@ -34,7 +34,7 @@ export async function splitPdfAllPages(file: File): Promise<SplitResult[]> {
     out.addPage(page);
     const saved = await out.save();
     results.push({
-      blob: new Blob([saved.buffer as ArrayBuffer], { type: "application/pdf" }),
+      blob: new Blob([saved], { type: "application/pdf" }),
       name: `page_${i + 1}.pdf`,
     });
   }

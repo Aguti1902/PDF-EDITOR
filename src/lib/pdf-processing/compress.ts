@@ -10,5 +10,5 @@ export async function compressPdf(file: File): Promise<Blob> {
 
   // Re-save — pdf-lib strips some unused objects and normalises structure
   const out = await doc.save({ useObjectStreams: true });
-  return new Blob([out.buffer as ArrayBuffer], { type: "application/pdf" });
+  return new Blob([out], { type: "application/pdf" });
 }

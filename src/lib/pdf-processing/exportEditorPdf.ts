@@ -196,5 +196,5 @@ export async function exportEditorPdf(opts: ExportOptions): Promise<Blob> {
   }
 
   const outBytes = await newPdf.save();
-  return new Blob([outBytes.buffer as ArrayBuffer], { type: "application/pdf" });
+  return new Blob([outBytes], { type: "application/pdf" });
 }
